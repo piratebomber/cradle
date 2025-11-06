@@ -16,7 +16,7 @@ jobs:
       CERT_PASSWORD: ${{ secrets.WINDOWS_SIGNING_CERT_PASSWORD }}
       PUBLISHER_CN: ${{ secrets.WINDOWS_SIGNING_PUBLISHER_CN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Setup MSVC and CMake
         uses: ilammy/msvc-dev-cmd@v1
       - name: Configure
