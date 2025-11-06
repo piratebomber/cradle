@@ -20,7 +20,7 @@ jobs:
           chmod +x ./build_bundle.sh || true
           ./build_bundle.sh
       - name: Upload dist
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: cradle-dist
           path: dist/cradle/**

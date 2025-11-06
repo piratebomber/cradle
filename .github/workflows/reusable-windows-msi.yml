@@ -39,12 +39,12 @@ jobs:
           Set-ExecutionPolicy Bypass -Scope Process -Force
           ./installer/msix/build_msix.ps1 -Publisher "CN=piratebomber" -Version 1.24.5.0 -Configuration ${{ inputs.configuration }}
       - name: Upload MSI artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: cradle-msi
           path: installer/wix/msi/Cradle.msi
       - name: Upload MSIX artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: cradle-msix
           path: installer/msix/msix/Cradle.msix
