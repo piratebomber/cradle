@@ -1,0 +1,16 @@
+name: Debug
+
+on:
+  workflow_dispatch:
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Env
+        run: env | sort
+      - name: Tree
+        run: |
+          git --no-pager status
+          git --no-pager ls-files -z | xargs -0 ls -lah

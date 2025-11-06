@@ -1,0 +1,26 @@
+name: Reusable dist (Minecraft bundle)
+
+on:
+  workflow_call:
+
+jobs:
+  dist:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Run bundler
+        shell: bash
+        run: |
+          chmod +x ./build_bundle.sh || true
+          ./build_bundle.sh
+      - name: Upload dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: cradle-dist
+          path: dist/cradle/**

@@ -1,0 +1,33 @@
+name: Build (CMake + .NET)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  linux:
+    uses: ./.github/workflows/reusable-linux.yml
+    with:
+      configuration: Release
+  macos:
+    uses: ./.github/workflows/reusable-macos.yml
+    with:
+      configuration: Release
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+      - name: CMake configure
+        run: cmake -S . -B build -A x64 -DCMAKE_BUILD_TYPE=Release
+      - name: CMake build
+        run: cmake --build build --config Release
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: .NET build
+        run: dotnet build cradle.sln -c Release

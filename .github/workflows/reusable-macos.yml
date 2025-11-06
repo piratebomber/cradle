@@ -1,0 +1,26 @@
+name: Reusable macOS build
+
+on:
+  workflow_call:
+    inputs:
+      configuration:
+        required: false
+        type: string
+        default: Release
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deps
+        run: brew update && brew install cmake ninja
+      - name: CMake configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=${{ inputs.configuration }}
+      - name: CMake build
+        run: cmake --build build --config ${{ inputs.configuration }}
+      - name: .NET build
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet build cradle.sln -c ${{ inputs.configuration }}

@@ -1,0 +1,51 @@
+name: Release (bundle + upload)
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+
+jobs:
+  dist:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Run bundler
+        shell: bash
+        run: |
+          chmod +x ./build_bundle.sh || true
+          ./build_bundle.sh
+      - name: Zip dist
+        run: Compress-Archive -Path dist\cradle\* -DestinationPath cradle-dist.zip
+      - name: Build MSI (signed if cert present)
+        shell: pwsh
+        env:
+          CERT_BASE64: ${{ secrets.WINDOWS_SIGNING_CERT_BASE64 }}
+          CERT_PASSWORD: ${{ secrets.WINDOWS_SIGNING_CERT_PASSWORD }}
+        run: |
+          Set-ExecutionPolicy Bypass -Scope Process -Force
+          ./installer/wix/build_msi.ps1 -Configuration Release
+      - name: Build MSIX (signed if cert present)
+        shell: pwsh
+        env:
+          CERT_BASE64: ${{ secrets.WINDOWS_SIGNING_CERT_BASE64 }}
+          CERT_PASSWORD: ${{ secrets.WINDOWS_SIGNING_CERT_PASSWORD }}
+        run: |
+          Set-ExecutionPolicy Bypass -Scope Process -Force
+          ./installer/msix/build_msix.ps1 -Publisher "CN=piratebomber" -Version 1.24.5.0 -Configuration Release
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            cradle-dist.zip
+            installer/wix/msi/Cradle.msi
+            installer/msix/msix/Cradle.msix
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,11 @@
+name: Minecraft CI
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+
+jobs:
+  bundle:
+    uses: ./.github/workflows/minecraft-reusable-dist.yml

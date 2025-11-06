@@ -1,0 +1,20 @@
+name: Buildbot
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/buildbot.yml'
+      - 'scripts/**'
+      - 'build_bundle.sh'
+
+jobs:
+  buildbot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make buildbot executable
+        run: chmod +x scripts/buildbot.sh || true
+      - name: Run buildbot
+        run: scripts/buildbot.sh

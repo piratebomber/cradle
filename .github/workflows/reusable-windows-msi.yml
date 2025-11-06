@@ -1,0 +1,50 @@
+name: Reusable Windows MSI build
+
+on:
+  workflow_call:
+    inputs:
+      configuration:
+        required: false
+        type: string
+        default: Release
+
+jobs:
+  build-windows-msi:
+    runs-on: windows-latest
+    env:
+      CERT_BASE64: ${{ secrets.WINDOWS_SIGNING_CERT_BASE64 }}
+      CERT_PASSWORD: ${{ secrets.WINDOWS_SIGNING_CERT_PASSWORD }}
+      PUBLISHER_CN: ${{ secrets.WINDOWS_SIGNING_PUBLISHER_CN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup MSVC and CMake
+        uses: ilammy/msvc-dev-cmd@v1
+      - name: Configure
+        run: cmake -S . -B build -A x64 -DCMAKE_BUILD_TYPE=${{ inputs.configuration }}
+      - name: Build
+        run: cmake --build build --config ${{ inputs.configuration }}
+      - name: .NET build
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet build cradle.sln -c ${{ inputs.configuration }}
+      - name: Build MSI (signed if cert present)
+        shell: pwsh
+        run: |
+          Set-ExecutionPolicy Bypass -Scope Process -Force
+          ./installer/wix/build_msi.ps1 -Configuration ${{ inputs.configuration }}
+      - name: Build MSIX (signed if cert present)
+        shell: pwsh
+        run: |
+          Set-ExecutionPolicy Bypass -Scope Process -Force
+          ./installer/msix/build_msix.ps1 -Publisher "CN=piratebomber" -Version 1.24.5.0 -Configuration ${{ inputs.configuration }}
+      - name: Upload MSI artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cradle-msi
+          path: installer/wix/msi/Cradle.msi
+      - name: Upload MSIX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cradle-msix
+          path: installer/msix/msix/Cradle.msix
