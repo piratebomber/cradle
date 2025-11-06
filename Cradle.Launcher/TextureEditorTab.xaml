@@ -1,0 +1,25 @@
+<UserControl x:Class="Cradle.Launcher.TextureEditorTab"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" d:DesignHeight="400" d:DesignWidth="600">
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" Margin="0 0 0 8">
+            <Button Content="Open PNG" Click="OnOpen" Margin="0 0 8 0"/>
+            <Button Content="Save PNG" Click="OnSave"/>
+            <TextBlock Text="  Target folder:" VerticalAlignment="Center"/>
+            <TextBox x:Name="TargetFolderBox" Width="320" Margin="8 0"/>
+            <Button Content="Browse" Click="OnBrowseTarget"/>
+        </StackPanel>
+        <ScrollViewer Grid.Row="1">
+            <Image x:Name="PreviewImage" Stretch="None"/>
+        </ScrollViewer>
+        <TextBlock Grid.Row="2" TextWrapping="Wrap" Text="Basic texture editor: open a PNG, then save into your Resource Pack textures folder (RP/textures)."/>
+    </Grid>
+</UserControl>

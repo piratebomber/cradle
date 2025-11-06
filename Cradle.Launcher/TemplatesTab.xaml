@@ -1,0 +1,37 @@
+<UserControl x:Class="Cradle.Launcher.TemplatesTab"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" d:DesignHeight="400" d:DesignWidth="600">
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <GroupBox Header="Generate Template">
+            <StackPanel Orientation="Horizontal" Margin="8">
+                <TextBlock Text="Template:" VerticalAlignment="Center"/>
+                <ComboBox x:Name="TemplateKindBox" Width="220" Margin="8 0">
+                    <ComboBoxItem Content="Cradle mod.json project"/>
+                    <ComboBoxItem Content=".mcpack Behavior Pack"/>
+                    <ComboBoxItem Content=".mcpack Resource Pack"/>
+                    <ComboBoxItem Content=".mcaddon (BP + RP)"/>
+                </ComboBox>
+                <TextBlock Text="Language:" VerticalAlignment="Center"/>
+                <ComboBox x:Name="LanguageBox" Width="100" Margin="8 0">
+                    <ComboBoxItem Content="JavaScript" IsSelected="True"/>
+                    <ComboBoxItem Content="TypeScript"/>
+                </ComboBox>
+                <TextBlock Text="@minecraft/server:" VerticalAlignment="Center"/>
+                <TextBox x:Name="ServerApiVersionBox" Width="90" Margin="8 0" Text="1.10.0"/>
+                <TextBlock Text="Name:" VerticalAlignment="Center"/>
+                <TextBox x:Name="TemplateNameBox" Width="160" Margin="8 0"/>
+                <Button Content="Generate" Width="120" Click="OnGenerate"/>
+                <Button Content="Run tests..." Width="120" Margin="8 0" Click="OnRunTests"/>
+                <Button Content="Install TS Toolchain..." Width="180" Margin="8 0" Click="OnInstallTsToolchain"/>
+            </StackPanel>
+        </GroupBox>
+        <TextBlock Grid.Row="1" TextWrapping="Wrap" Text="Cradle templates are safe and singleplayer‑focused. For online play, packs must be installed by the world host or server where permitted."/>
+    </Grid>
+</UserControl>

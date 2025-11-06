@@ -1,0 +1,39 @@
+<UserControl x:Class="Cradle.Launcher.PacksTab"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" d:DesignHeight="400" d:DesignWidth="600">
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <GroupBox Header="Create Project" Margin="0 0 0 8">
+            <StackPanel Orientation="Horizontal" Margin="8">
+                <TextBlock Text="Name:" VerticalAlignment="Center"/>
+                <TextBox x:Name="ProjectNameBox" Width="180" Margin="8 0"/>
+                <TextBlock Text="Version:" VerticalAlignment="Center"/>
+                <TextBox x:Name="VersionBox" Width="100" Margin="8 0" Text="1.0.0"/>
+                <TextBlock Text="Author:" VerticalAlignment="Center"/>
+                <TextBox x:Name="AuthorBox" Width="160" Margin="8 0"/>
+                <CheckBox x:Name="IncludeTestsCheck" Content="Include tests" Margin="8 0"/>
+                <CheckBox x:Name="ModJsonCheck" Content="Include mod.json" Margin="8 0"/>
+                <Button Content="Create" Width="100" Margin="8 0" Click="OnCreateProject"/>
+            </StackPanel>
+        </GroupBox>
+        <GroupBox Header="Export / Import" Grid.Row="1">
+            <StackPanel Orientation="Horizontal" Margin="8">
+                <TextBlock Text="Output:" VerticalAlignment="Center"/>
+                <TextBox x:Name="OutputDirBox" Width="300" Margin="8 0"/>
+                <Button Content="Export .mcpack" Margin="8 0" Click="OnExportMcPack"/>
+                <Button Content="Export .mcaddon" Margin="8 0" Click="OnExportMcAddon"/>
+                <Button Content="Export .mcworld" Margin="8 0" Click="OnExportMcWorld"/>
+                <Button Content="Import .mcpack/.mcaddon" Margin="8 0" Click="OnImportPack"/>
+                <Button Content="Open Packs Folder" Margin="8 0" Click="OnOpenPacksFolder"/>
+            </StackPanel>
+        </GroupBox>
+        <TextBlock Grid.Row="2" Text="One-click install uses your system's Minecraft file association to import. Packs are for singleplayer local worlds only."/>
+    </Grid>
+</UserControl>
